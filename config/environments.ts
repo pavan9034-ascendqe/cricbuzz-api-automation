@@ -1,23 +1,19 @@
 import 'dotenv/config';
 
-export type RunMode = 'live' | 'replay' | 'record';
-
 /**
  * All settings come from .env (see .env.example). The API key is read here and nowhere else.
- *
- * MODE
- *   live   (default) call the real API on RapidAPI
- *   replay           answer from saved responses in fixtures/responses (no network, no quota)
- *   record           call the real API and save every response to fixtures/responses
+ * Every run calls the real API on RapidAPI: there are no saved responses.
  */
 export const env = {
-  mode: ((process.env.MODE ?? 'live').toLowerCase() as RunMode),
   baseURL: process.env.CRICBUZZ_BASE_URI ?? 'https://cricbuzz-cricket.p.rapidapi.com',
   apiKey: process.env.CRICBUZZ_API_KEY ?? '',
   host: process.env.CRICBUZZ_HOST ?? 'cricbuzz-cricket.p.rapidapi.com',
 
-  /** Test data. MATCH_ID changes per match under test. */
-  matchId: process.env.MATCH_ID ?? '151532',
+  /**
+   * Optional. Leave empty: the match under test is picked at run time (MatchService.pickMatch).
+   * Set it only to debug one specific completed match.
+   */
+  matchIdOverride: process.env.MATCH_ID?.trim() || undefined,
   team: {
     name: process.env.TEAM_NAME ?? 'India',
     id: process.env.TEAM_ID ?? '2',
@@ -33,7 +29,7 @@ export const env = {
   workers: 1,
   maxRateLimitRetries: Number(process.env.MAX_RATE_LIMIT_RETRIES ?? 2),
 
-  /** Stop the run before the monthly quota is used up (live/record only). */
+  /** Stop the run before the plan's request quota is used up. */
   minQuotaRemaining: Number(process.env.MIN_QUOTA_REMAINING ?? 20),
 } as const;
 

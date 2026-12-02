@@ -1,7 +1,8 @@
-/** Exact gateway / API texts, verified with real responses on 2 Dec 2026. */
+/** Exact gateway / API texts, verified with real responses on 2 Dec 2026 (live API). */
 export const MSG = {
   INVALID_API_KEY: 'Invalid API key. Go to https://docs.rapidapi.com/docs/keys-and-key-rotation for more info.',
-  PAGE_NOT_FOUND: '404 page not found',
+  /** RapidAPI gateway answer for a route that does not exist (404, JSON). */
+  ENDPOINT_NOT_FOUND: (path: string) => `Endpoint '${path}' does not exist`,
   NOT_OUT: 'not out',
   DID_NOT_BAT: '',
   MATCH_COMPLETE: 'Complete',

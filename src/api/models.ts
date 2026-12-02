@@ -14,8 +14,6 @@ export interface RankingEntry {
   points: string;
   lastUpdatedOn: string;
   trend: string;
-  /** Places moved since the last update; only present when trend is Up/Down. */
-  difference?: number;
   faceImageId: string;
 }
 export interface Rankings {
@@ -98,16 +96,28 @@ export interface MatchInfo {
 export interface ListMatch {
   matchInfo: {
     matchId: number;
+    seriesName?: string;
     matchDesc: string;
     matchFormat: string;
     state: string;
     status: string;
+    /** Unix time in ms, as a string. */
+    startDate: string;
     team1: { teamId: number; teamName: string; teamSName: string };
     team2: { teamId: number; teamName: string; teamSName: string };
   };
 }
 export interface MatchList {
   typeMatches: { matchType: string; seriesMatches: ({ seriesAdWrapper: { seriesId: number; seriesName: string; matches: ListMatch[] } } | { ad: unknown })[] }[];
+}
+
+/**
+ * /teams/v1/{teamId}/results: the team's recent results, grouped by series (not sorted by date).
+ * Entries are series groups or adverts ({"adDetail": …}). Can contain non-standard events
+ * (e.g. Hong Kong Sixes, marked matchFormat "T20").
+ */
+export interface TeamResults {
+  teamMatchesData: ({ matchDetailsMap: { key: string; seriesId: number; match: ListMatch[] } } | { adDetail: unknown })[];
 }
 
 /** /stats/v1/player/search */

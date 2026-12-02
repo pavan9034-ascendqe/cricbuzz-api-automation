@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import type { APIRequestContext } from '@playwright/test';
 import { env } from '../../config/environments';
 import type { ApiLogger } from './ApiLogger';
@@ -10,16 +8,6 @@ export interface RequestOptions {
   /** Leave the X-RapidAPI-Key header out (negative tests). */
   withoutKey?: boolean;
 }
-
-interface SavedResponse {
-  request: string;
-  status: number;
-  contentType: string;
-  body: unknown;
-  recordedAt: string;
-}
-
-const FIXTURES = path.resolve('fixtures/responses');
 
 /**
  * One response per request URL per run. Tests that need the same data (e.g. the ODI rankings)
@@ -32,7 +20,7 @@ let quotaRemaining: number | undefined;
 
 /**
  * The only place HTTP happens. Adds the RapidAPI headers, times and logs each call,
- * parses JSON or keeps plain text, retries on 429, and supports live / replay / record modes.
+ * parses JSON or keeps plain text, retries on 429, shares identical GETs within a run and guards the quota.
  */
 export abstract class BaseApiClient {
   constructor(
@@ -46,15 +34,14 @@ export abstract class BaseApiClient {
 
     if (!opts.withoutKey && runCache.has(key)) return runCache.get(key) as ApiResponse<T>;
 
-    const res = env.mode === 'replay' ? this.replay<T>(key) : await this.call<T>(urlPath, query, key, opts);
-    if (env.mode === 'record') this.save(key, res);
+    const res = await this.call<T>(urlPath, query, key, opts);
     if (!opts.withoutKey && res.status === 200) runCache.set(key, res);
     return res;
   }
 
   private async call<T>(urlPath: string, query: string, key: string, opts: RequestOptions): Promise<ApiResponse<T>> {
     if (!env.apiKey && !opts.withoutKey) {
-      throw new Error('CRICBUZZ_API_KEY is not set. Copy .env.example to .env and add your RapidAPI key, or run with MODE=replay.');
+      throw new Error('CRICBUZZ_API_KEY is not set. Copy .env.example to .env and add your RapidAPI key.');
     }
     if (quotaRemaining !== undefined && quotaRemaining < env.minQuotaRemaining) {
       throw new Error(`Stopped to protect the monthly quota: only ${quotaRemaining} requests left (MIN_QUOTA_REMAINING=${env.minQuotaRemaining}).`);
@@ -84,22 +71,6 @@ export abstract class BaseApiClient {
     this.logger.add({ timestamp: new Date(started).toISOString(), method: 'GET', url: res.url(), status: res.status(), durationMs, responseBody: body });
     return { status: res.status(), body: body as T, headers: { ...res.headers(), 'content-type': contentType }, durationMs, url: res.url(), method: 'GET' };
   }
-
-  private replay<T>(key: string): ApiResponse<T> {
-    const file = path.join(FIXTURES, fileNameFor(key));
-    if (!fs.existsSync(file)) {
-      throw new Error(`MODE=replay: no saved response for "${key}" (expected ${path.relative(process.cwd(), file)}). Run once with MODE=record.`);
-    }
-    const saved = JSON.parse(fs.readFileSync(file, 'utf8')) as SavedResponse;
-    this.logger.add({ timestamp: new Date().toISOString(), method: 'GET', url: `${env.baseURL}${key.replace(/^GET /, '')} (replay)`, status: saved.status, durationMs: 0, responseBody: saved.body });
-    return { status: saved.status, body: saved.body as T, headers: { 'content-type': saved.contentType }, durationMs: 0, url: key, method: 'GET' };
-  }
-
-  private save(key: string, res: ApiResponse<unknown>): void {
-    fs.mkdirSync(FIXTURES, { recursive: true });
-    const saved: SavedResponse = { request: key, status: res.status, contentType: res.headers['content-type'] ?? '', body: res.body, recordedAt: new Date().toISOString() };
-    fs.writeFileSync(path.join(FIXTURES, fileNameFor(key)), JSON.stringify(saved, null, 2));
-  }
 }
 
 function parseBody(text: string, contentType: string): unknown {
@@ -111,9 +82,4 @@ function parseBody(text: string, contentType: string): unknown {
     }
   }
   return text;
-}
-
-/** "GET /stats/v1/rankings/batsmen?formatType=odi" -> "GET_stats_v1_rankings_batsmen__formatType-odi.json" */
-export function fileNameFor(key: string): string {
-  return key.replace(/^GET /, 'GET').replace(/ #nokey$/, '__nokey').replace(/\?/g, '__').replace(/=/g, '-').replace(/[/&]/g, '_') + '.json';
 }

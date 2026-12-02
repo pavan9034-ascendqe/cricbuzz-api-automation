@@ -16,19 +16,19 @@ export interface CountryTop {
 export class RankingService {
   constructor(private readonly api: CricbuzzApi) {}
 
-  /** Fetches a ranking list, checks status + contract, returns it sorted by numeric rank. */
+  /** Fetches a ranking list, checks status + contract, returns it in the order the API sent it. */
   async fetch(category: RankingCategory, format: FormatType): Promise<RankingEntry[]> {
     const res = await this.api.stats.rankings(category, format);
     verify(res).hasStatus(HTTP.OK).matchesSchema(rankingsSchema).respondsWithinSla();
-    return [...res.body.rank].sort((a, b) => Number(a.rank) - Number(b.rank));
+    return res.body.rank; // keep API order: expectWellFormed checks that the API itself orders by rank
   }
 
-  /** Ranks are positive integers, never decreasing (ties share a rank, gaps allowed), ids unique, one update date. */
+  /** In API order, ranks are positive integers that never decrease (ties and gaps allowed), ids unique, one update date. */
   expectWellFormed(list: RankingEntry[], format: FormatType): void {
     expect(list.length, `${format}: ranking list should not be empty`).toBeGreaterThan(0);
     const ranks = list.map((p) => Number(p.rank));
     ranks.forEach((r) => expect(Number.isInteger(r) && r > 0, `${format}: rank "${r}"`).toBe(true));
-    for (let i = 1; i < ranks.length; i++) expect(ranks[i], `${format}: ranks must not decrease`).toBeGreaterThanOrEqual(ranks[i - 1]);
+    for (let i = 1; i < ranks.length; i++) expect(ranks[i], `${format}: ranks must not decrease (ties allowed)`).toBeGreaterThanOrEqual(ranks[i - 1]);
     expect(new Set(list.map((p) => p.id)).size, `${format}: duplicate player ids`).toBe(list.length);
     expect(new Set(list.map((p) => p.lastUpdatedOn)).size, `${format}: one lastUpdatedOn date`).toBe(1);
   }
