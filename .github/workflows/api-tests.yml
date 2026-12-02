@@ -1,25 +1,20 @@
 name: Cricbuzz API Tests
 
+# Every test run calls the live API, and the RapidAPI plan allows 100 requests a day
+# (one full run makes about 12). So pushes and PRs only type-check; the tests run live once a day
+# and on demand from the Actions tab.
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '30 3 * * *' # daily 03:30 UTC (09:00 IST)
   workflow_dispatch:
-    inputs:
-      mode:
-        description: 'live = real API (uses quota), replay = saved responses'
-        type: choice
-        options: [replay, live]
-        default: replay
 
 jobs:
-  api-tests:
+  typecheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      # Pushes and PRs run in replay mode (no quota). Run "live" by hand from the Actions tab.
-      MODE: ${{ github.event.inputs.mode || 'replay' }}
-      CRICBUZZ_API_KEY: ${{ secrets.CRICBUZZ_API_KEY }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +23,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+
+  api-tests:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CRICBUZZ_API_KEY: ${{ secrets.CRICBUZZ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
       - run: npx playwright test
       - name: Upload HTML report
         if: always()

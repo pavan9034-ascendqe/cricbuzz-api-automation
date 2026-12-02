@@ -5,6 +5,7 @@ import { verify } from '../../src/assertions/ApiAssert';
 import { HTTP, TAG } from '../../src/constants/messages';
 import { playerSearchSchema } from '../../src/schemas';
 import { surname } from '../../src/utils/cricket';
+import { pickMatchStep } from '../../src/fixtures/steps';
 
 /**
  * CB-API-004 - A player must have the same identity (id, name, country, picture) in the rankings,
@@ -13,21 +14,22 @@ import { surname } from '../../src/utils/cricket';
  * Requirement: CB-REQ-PLR-01
  */
 test.describe('CB-API-004 Players', () => {
-  test(`CB-API-004 ${env.team.name}'s ranked ODI batsmen who played match ${env.matchId} have the same identity in rankings, scorecard and search ${TAG.REGRESSION}`, async ({ api, rankings, matches }) => {
+  test(`CB-API-004 ${env.team.name}'s ranked batsmen who played the latest completed match have the same identity in rankings, scorecard and search ${TAG.REGRESSION}`, async ({ api, rankings, matches }) => {
     let ranked: RankingEntry[];
     let xi: Batter[];
     let overlap: RankingEntry[];
     let star: RankingEntry;
+    const { matchId, format } = await pickMatchStep(matches);
 
-    await test.step(`Fetch the ODI batsmen rankings and keep every ${env.team.name} player`, async () => {
-      ranked = (await rankings.fetch('batsmen', 'odi')).filter((p) => p.country === env.team.name);
-      expect(ranked.length).toBeGreaterThan(0);
+    await test.step(`Fetch the batsmen rankings of the match's format (ODI or T20) and keep every ${env.team.name} player`, async () => {
+      ranked = (await rankings.fetch('batsmen', format)).filter((p) => p.country === env.team.name);
+      expect(ranked.length, `${format.toUpperCase()}: ranked ${env.team.name} batsmen`).toBeGreaterThan(0);
     });
 
-    await test.step(`Fetch the scorecard of match ${env.matchId} and take ${env.team.name}'s batting list`, async () => {
-      const sc = await matches.getScorecard(env.matchId);
+    await test.step(`Fetch the scorecard of the match and take ${env.team.name}'s batting list`, async () => {
+      const sc = await matches.getScorecard(matchId);
       const inn = sc.scorecard.find((i) => i.batteamname === env.team.name);
-      expect(inn, `${env.team.name} batted in match ${env.matchId}`).toBeDefined();
+      expect(inn, `${env.team.name} batted in match ${matchId}`).toBeDefined();
       xi = inn!.batsman;
       expect(xi.length).toBe(11);
     });
@@ -36,7 +38,7 @@ test.describe('CB-API-004 Players', () => {
       overlap = ranked.filter((p) => xi.some((b) => String(b.id) === p.id));
       expect(overlap.length, 'ranked players in the batting list').toBeGreaterThan(0);
       for (const p of overlap) expect(xi.find((b) => String(b.id) === p.id)!.name).toBe(p.name);
-      test.info().annotations.push({ type: 'Ranked players in the match', description: overlap.map((p) => `${p.name} (ODI rank ${p.rank})`).join(', ') });
+      test.info().annotations.push({ type: 'Ranked players in the match', description: overlap.map((p) => `${p.name} (${format.toUpperCase()} rank ${p.rank})`).join(', ') });
     });
 
     await test.step('Take the best-ranked of them and search by surname (GET /stats/v1/player/search?plrN=<surname>)', async () => {

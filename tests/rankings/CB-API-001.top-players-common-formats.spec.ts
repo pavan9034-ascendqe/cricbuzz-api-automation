@@ -5,13 +5,13 @@ import { TAG } from '../../src/constants/messages';
 import { FORMATS, type CountryTop } from '../../src/services/RankingService';
 
 /**
- * CB-API-001 - From the ODI, Test and T20 batting rankings, find India's top 5 batsmen per format
+ * CB-API-001 - From the ODI, Test and T20 batting rankings, find the team's (default India) top 5 batsmen per format
  * and the players common to all three formats.
  * Rankings change weekly, so the test checks the logic and REPORTS the names; it never hard-codes them.
  * Requirement: CB-REQ-RNK-01
  */
 test.describe('CB-API-001 Rankings', () => {
-  test(`CB-API-001 India's top ${env.topN} batsmen in ODI, Test and T20 and the players common to all three formats ${TAG.SMOKE} ${TAG.REGRESSION}`, async ({ rankings }) => {
+  test(`CB-API-001 ${env.team.name}'s top ${env.topN} batsmen in ODI, Test and T20 and the players common to all three formats ${TAG.SMOKE} ${TAG.REGRESSION}`, async ({ rankings }) => {
     const lists = {} as Record<(typeof FORMATS)[number], RankingEntry[]>;
     const tops: CountryTop[] = [];
     const show = (ps: RankingEntry[]) => ps.map((p) => `${p.name} (${p.rank})`).join(', ') || 'none';
@@ -37,9 +37,9 @@ test.describe('CB-API-001 Rankings', () => {
         expect(players.length).toBeLessThanOrEqual(env.topN);
         players.forEach((p) => expect(p.country).toBe(env.team.name));
         expect(players.map((p) => Number(p.rank))).toEqual([...players.map((p) => Number(p.rank))].sort((a, b) => a - b));
-        // Nobody of the country left out is ranked better than the last one kept (a tie is allowed)
+        // Nobody of the country is ranked better than the last one kept and left out
         const left = lists[format].filter((p) => p.country === env.team.name && !players.includes(p));
-        left.forEach((p) => expect(Number(p.rank)).toBeGreaterThanOrEqual(Number(players[players.length - 1].rank)));
+        left.forEach((p) => expect(Number(p.rank)).toBeGreaterThan(Number(players[players.length - 1].rank)));
         tops.push({ format, players });
         test.info().annotations.push({ type: `${env.team.name} top - ${format.toUpperCase()}`, description: show(players) });
       }

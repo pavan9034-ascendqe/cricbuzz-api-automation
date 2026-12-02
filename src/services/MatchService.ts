@@ -1,14 +1,79 @@
 import { expect } from '@playwright/test';
 import type { CricbuzzApi } from '../api/clients';
-import type { Innings, ListMatch, MatchInfo, MatchList, Scorecard } from '../api/models';
+import { env } from '../../config/environments';
+import type { FormatType, Innings, ListMatch, MatchInfo, MatchList, Scorecard, TeamResults } from '../api/models';
 import { verify } from '../assertions/ApiAssert';
-import { HTTP } from '../constants/messages';
-import { matchInfoSchema, matchListSchema, scorecardSchema } from '../schemas';
+import { HTTP, MSG } from '../constants/messages';
+import { matchInfoSchema, matchListSchema, scorecardSchema, teamResultsSchema } from '../schemas';
 import { isDismissed, isRunOut, oversToBalls, strikeRate } from '../utils/cricket';
+
+/** The match a test runs against, picked at run time. */
+export interface PickedMatch {
+  matchId: number;
+  /** Rankings format of the match: 'odi' or 't20'. */
+  format: FormatType;
+  /** e.g. "India vs New Zealand, 5th ODI (India won by 22 runs), 2026-11-15". */
+  label: string;
+}
+
+/** A clear result of a limited-overs match: "<team> won by <n> runs|run|wkts|wkt", nothing after it (no DLS note). */
+const CLEAR_RESULT = /^.+ won by \d+ (runs?|wkts?)$/;
+/** A numbered international ("5th ODI", "2nd T20I"): leaves out events such as Hong Kong Sixes, marked "T20". */
+const INTERNATIONAL_DESC = /\b(ODI|T20I)\b/;
 
 /** Business logic for match info, scorecards and match lists. */
 export class MatchService {
   constructor(private readonly api: CricbuzzApi) {}
+
+  async getTeamResults(teamId: string | number): Promise<TeamResults> {
+    const res = await this.api.teams.results(teamId);
+    verify(res).hasStatus(HTTP.OK).matchesSchema(teamResultsSchema).respondsWithinSla();
+    return res.body;
+  }
+
+  /** Every real match in the team's results (adverts skipped), newest first by start date. */
+  resultsIn(results: TeamResults): ListMatch[] {
+    return results.teamMatchesData
+      .flatMap((e) => ('matchDetailsMap' in e ? e.matchDetailsMap.match : []))
+      .sort((a, b) => Number(b.matchInfo.startDate) - Number(a.matchInfo.startDate));
+  }
+
+  /** Completed ODI or T20I of the team with a clear result (no draw, tie, no result, abandoned or DLS). */
+  isUsableMatch(m: ListMatch, teamId: number): boolean {
+    const i = m.matchInfo;
+    return (
+      i.state === MSG.MATCH_COMPLETE &&
+      ['ODI', 'T20'].includes(i.matchFormat.toUpperCase()) &&
+      INTERNATIONAL_DESC.test(i.matchDesc) &&
+      CLEAR_RESULT.test(i.status.trim()) &&
+      (i.team1.teamId === teamId || i.team2.teamId === teamId)
+    );
+  }
+
+  /**
+   * The match under test: the team's latest usable match (see isUsableMatch) from
+   * GET /teams/v1/{teamId}/results, or MATCH_ID when it is set. undefined when there is none.
+   */
+  async pickMatch(): Promise<PickedMatch | undefined> {
+    if (env.matchIdOverride) {
+      const info = await this.getInfo(env.matchIdOverride);
+      return {
+        matchId: info.matchid,
+        format: info.matchformat.toLowerCase() as FormatType,
+        label: `${info.team1.teamname} vs ${info.team2.teamname}, ${info.matchdesc} (MATCH_ID override)`,
+      };
+    }
+    const teamId = Number(env.team.id);
+    const m = this.resultsIn(await this.getTeamResults(teamId)).find((x) => this.isUsableMatch(x, teamId));
+    if (!m) return undefined;
+    const i = m.matchInfo;
+    const date = new Date(Number(i.startDate)).toISOString().slice(0, 10);
+    return {
+      matchId: i.matchId,
+      format: i.matchFormat.toLowerCase() as FormatType,
+      label: `${i.team1.teamName} vs ${i.team2.teamName}, ${i.matchDesc} (${i.status.trim()}), ${date}`,
+    };
+  }
 
   async getInfo(matchId: string | number): Promise<MatchInfo> {
     const res = await this.api.matches.info(matchId);
@@ -83,8 +148,9 @@ export class MatchService {
   /** Winner and margin worked out from the two innings of a limited-overs match. */
   resultFromScores(sc: Scorecard): { winner: string; margin: string } {
     const [first, second] = sc.scorecard;
-    if (second.score > first.score) return { winner: second.batteamname, margin: `${10 - second.wickets} wkts` };
-    if (first.score > second.score) return { winner: first.batteamname, margin: `${first.score - second.score} runs` };
+    const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`; // the API writes "1 wkt", "1 run"
+    if (second.score > first.score) return { winner: second.batteamname, margin: plural(10 - second.wickets, 'wkt') };
+    if (first.score > second.score) return { winner: first.batteamname, margin: plural(first.score - second.score, 'run') };
     return { winner: 'tie', margin: '' };
   }
 }

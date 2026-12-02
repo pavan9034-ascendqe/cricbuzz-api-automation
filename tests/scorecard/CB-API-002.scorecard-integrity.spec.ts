@@ -1,25 +1,26 @@
 import { test, expect } from '../../src/fixtures';
-import { env } from '../../config/environments';
 import type { MatchInfo, Scorecard } from '../../src/api/models';
 import { TAG } from '../../src/constants/messages';
+import { pickMatchStep } from '../../src/fixtures/steps';
 
 /**
  * CB-API-002 - Every number in a completed match's scorecard must add up.
- * Uses a completed match (MATCH_ID, default 151532), so the data does not change.
+ * The match is picked at run time (latest completed ODI/T20I with a clear result), never hard-coded.
  * Requirement: CB-REQ-SCR-01
  */
 test.describe('CB-API-002 Scorecard', () => {
-  test(`CB-API-002 Scorecard totals, wickets, bowling figures and format limits add up for match ${env.matchId} ${TAG.REGRESSION}`, async ({ matches }) => {
+  test(`CB-API-002 Scorecard totals, wickets, bowling figures and format limits add up for the latest completed match ${TAG.REGRESSION}`, async ({ matches }) => {
     let info: MatchInfo;
     let sc: Scorecard;
+    const { matchId } = await pickMatchStep(matches);
 
-    await test.step(`Fetch the match info (GET /mcenter/v1/${env.matchId}) to learn the format`, async () => {
-      info = await matches.getInfo(env.matchId);
-      expect(info.matchid).toBe(Number(env.matchId));
+    await test.step('Fetch the match info (GET /mcenter/v1/{matchId}) to learn the format', async () => {
+      info = await matches.getInfo(matchId);
+      expect(info.matchid).toBe(matchId);
     });
 
-    await test.step(`Fetch the scorecard (GET /mcenter/v1/${env.matchId}/hscard): complete, 2 innings`, async () => {
-      sc = await matches.getScorecard(env.matchId);
+    await test.step('Fetch the scorecard (GET /mcenter/v1/{matchId}/hscard): complete, 2 innings', async () => {
+      sc = await matches.getScorecard(matchId);
       expect(sc.ismatchcomplete).toBe(true);
       expect(sc.scorecard.length).toBeGreaterThanOrEqual(2);
     });
@@ -36,7 +37,7 @@ test.describe('CB-API-002 Scorecard', () => {
       sc.scorecard.forEach((inn) => matches.expectBowlingAddsUp(inn));
     });
 
-    await test.step('Each innings respects the format limits (ODI: 50 overs, 10 per bowler, 10 wickets)', async () => {
+    await test.step('Each innings respects the format limits (ODI: 50 overs, 10 per bowler; T20: 20 and 4; at most 10 wickets)', async () => {
       sc.scorecard.forEach((inn) => matches.expectFormatLimits(inn, info.matchformat));
     });
 

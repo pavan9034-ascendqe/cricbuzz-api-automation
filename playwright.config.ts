@@ -2,9 +2,8 @@ import { defineConfig } from '@playwright/test';
 import { env } from './config/environments';
 
 /**
- * MODE=live (default) calls https://cricbuzz-cricket.p.rapidapi.com with the key from .env.
- * MODE=replay answers from fixtures/responses (no network, no quota).
- * MODE=record calls the live API and refreshes fixtures/responses.
+ * Every run calls the live API (https://cricbuzz-cricket.p.rapidapi.com) with the key from .env.
+ * No browser is used: `npx playwright install` is not needed.
  */
 export default defineConfig({
   testDir: './tests',
@@ -12,7 +11,7 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI && env.mode === 'live' ? 1 : 0,
+  retries: process.env.CI ? 1 : 0,
   workers: env.workers,
   outputDir: 'reports/test-results',
   reporter: [
@@ -22,5 +21,5 @@ export default defineConfig({
     ['json', { outputFile: 'reports/json/results.json' }],
   ],
   use: { baseURL: env.baseURL },
-  projects: [{ name: env.mode }],
+  projects: [{ name: 'live' }],
 });

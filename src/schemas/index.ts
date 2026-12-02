@@ -21,9 +21,8 @@ export const rankingsSchema = {
         additionalProperties: false,
         properties: {
           id: NUMSTR, rank: NUMSTR, name: STR, country: STR, countryId: NUMSTR, rating: NUMSTR, points: NUMSTR,
-          lastUpdatedOn: { type: 'string', format: 'date' }, trend: STR, faceImageId: NUMSTR,
-          /** Places moved since the last update; only present when trend is Up/Down (seen live 2 Dec 2026). */
-          difference: INT,
+          lastUpdatedOn: { type: 'string', format: 'date' }, trend: { type: 'string', enum: ['Up', 'Down', 'Flat'] }, faceImageId: NUMSTR,
+          difference: { type: 'integer' }, // only present when trend is Up or Down (positions moved)
         },
       },
     },
@@ -105,6 +104,36 @@ export const matchListSchema = {
               },
             },
           },
+        },
+      },
+    },
+  },
+} as const;
+
+const listMatch = {
+  type: 'object',
+  required: ['matchInfo'],
+  properties: {
+    matchInfo: {
+      type: 'object',
+      required: ['matchId', 'matchDesc', 'matchFormat', 'startDate', 'state', 'status', 'team1', 'team2'],
+      properties: { matchId: INT, seriesName: STR, matchDesc: STR, matchFormat: STR, startDate: NUMSTR, state: STR, status: STR, team1: listTeam, team2: listTeam },
+    },
+  },
+} as const;
+
+export const teamResultsSchema = {
+  type: 'object',
+  required: ['teamMatchesData'],
+  properties: {
+    teamMatchesData: {
+      type: 'array',
+      items: {
+        type: 'object',
+        oneOf: [{ required: ['matchDetailsMap'] }, { required: ['adDetail'] }],
+        properties: {
+          matchDetailsMap: { type: 'object', required: ['key', 'match'], properties: { key: STR, seriesId: INT, match: { type: 'array', items: listMatch } } },
+          adDetail: { type: 'object' },
         },
       },
     },

@@ -1,9 +1,0 @@
-{
-  "request": "GET /mcenter/v1/151532 #nokey",
-  "status": 401,
-  "contentType": "application/json",
-  "body": {
-    "message": "Invalid API key. Go to https://docs.rapidapi.com/docs/keys-and-key-rotation for more info."
-  },
-  "recordedAt": "2026-12-02T09:24:23.096Z"
-}
