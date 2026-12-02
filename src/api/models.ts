@@ -1,0 +1,121 @@
+/** Response models, matching cricbuzz-api-specification.json (verified with real responses, 2 Dec 2026). */
+
+export type FormatType = 'test' | 'odi' | 't20';
+export type RankingCategory = 'batsmen' | 'bowlers' | 'allrounders' | 'teams';
+
+/** /stats/v1/rankings/{category}: every value is a STRING. */
+export interface RankingEntry {
+  id: string;
+  rank: string;
+  name: string;
+  country: string;
+  countryId: string;
+  rating: string;
+  points: string;
+  lastUpdatedOn: string;
+  trend: string;
+  /** Places moved since the last update; only present when trend is Up/Down. */
+  difference?: number;
+  faceImageId: string;
+}
+export interface Rankings {
+  rank: RankingEntry[];
+}
+
+/** /mcenter/v1/{matchId}/hscard: lowercase keys, numeric ids. */
+export interface Batter {
+  id: number;
+  name: string;
+  runs: number;
+  balls: number;
+  fours: number;
+  sixes: number;
+  strkrate: string;
+  /** "" = did not bat, "not out" = batted and not dismissed. */
+  outdec: string;
+  iscaptain: boolean;
+  iskeeper: boolean;
+}
+export interface Bowler {
+  id: number;
+  name: string;
+  /** Cricket notation as a string: "10", "0.4". */
+  overs: string;
+  maidens: number;
+  runs: number;
+  wickets: number;
+  economy: string;
+  /** QUIRK: overs x 10, not real balls. Do not use. */
+  balls: number;
+}
+export interface Extras {
+  legbyes: number;
+  byes: number;
+  wides: number;
+  noballs: number;
+  penalty: number;
+  total: number;
+}
+export interface Innings {
+  inningsid: number;
+  batteamname: string;
+  batteamsname: string;
+  score: number;
+  wickets: number;
+  /** Cricket notation as a number: 41.4 = 41 overs and 4 balls. */
+  overs: number;
+  batsman: Batter[];
+  bowler: Bowler[];
+  extras: Extras;
+  fow: { fow: { batsmanid: number; batsmanname: string; overnbr: number; runs: number }[] };
+}
+export interface Scorecard {
+  scorecard: Innings[];
+  ismatchcomplete: boolean;
+  status: string;
+}
+
+/** /mcenter/v1/{matchId}: flat object, lowercase keys. */
+export interface MatchTeam {
+  teamid: number;
+  teamname: string;
+  teamsname: string;
+}
+export interface MatchInfo {
+  matchid: number;
+  matchdesc: string;
+  matchformat: string;
+  state: string;
+  /** QUIRK: can hold the toss text for a completed match. */
+  status: string;
+  shortstatus: string;
+  tossstatus: string;
+  team1: MatchTeam;
+  team2: MatchTeam;
+}
+
+/** /matches/v1/{type}: camelCase keys. */
+export interface ListMatch {
+  matchInfo: {
+    matchId: number;
+    matchDesc: string;
+    matchFormat: string;
+    state: string;
+    status: string;
+    team1: { teamId: number; teamName: string; teamSName: string };
+    team2: { teamId: number; teamName: string; teamSName: string };
+  };
+}
+export interface MatchList {
+  typeMatches: { matchType: string; seriesMatches: ({ seriesAdWrapper: { seriesId: number; seriesName: string; matches: ListMatch[] } } | { ad: unknown })[] }[];
+}
+
+/** /stats/v1/player/search */
+export interface PlayerSearch {
+  player: { id: string; name: string; teamName: string; faceImageId: number; dob: string }[];
+  category: string;
+}
+
+export interface GatewayMessage {
+  message: string;
+}

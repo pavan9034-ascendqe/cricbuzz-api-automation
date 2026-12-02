@@ -1,0 +1,319 @@
+{
+  "request": "GET /stats/v1/player/search?plrN=Gill",
+  "status": 200,
+  "contentType": "application/json; charset=utf-8",
+  "body": {
+    "player": [
+      {
+        "id": "40",
+        "name": "Jason Gillespie",
+        "teamName": "Australia",
+        "faceImageId": 152431,
+        "dob": "1975-04-19"
+      },
+      {
+        "id": "329",
+        "name": "Stuart MacGill",
+        "teamName": "Australia",
+        "faceImageId": 154339,
+        "dob": "1971-02-25"
+      },
+      {
+        "id": "577",
+        "name": "Mark Gillespie",
+        "teamName": "New Zealand",
+        "faceImageId": 156150,
+        "dob": "1979-10-17"
+      },
+      {
+        "id": "620",
+        "name": "Peter Gillespie",
+        "teamName": "Ireland",
+        "faceImageId": 182026,
+        "dob": "1974-05-11"
+      },
+      {
+        "id": "4043",
+        "name": "Stu Gillespie",
+        "teamName": "New Zealand",
+        "faceImageId": 182026,
+        "dob": "1957-03-02"
+      },
+      {
+        "id": "4912",
+        "name": "Arnold Fothergill",
+        "teamName": "England",
+        "faceImageId": 182026,
+        "dob": "1854-08-26"
+      },
+      {
+        "id": "5054",
+        "name": "Arthur Gilligan",
+        "teamName": "England",
+        "faceImageId": 182026,
+        "dob": "1894-12-23"
+      },
+      {
+        "id": "5095",
+        "name": "Harold Gilligan",
+        "teamName": "England",
+        "faceImageId": 182026,
+        "dob": "1896-06-29"
+      },
+      {
+        "id": "7103",
+        "name": "Wing Gillette",
+        "teamName": "West Indies",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "7448",
+        "name": "J Gill",
+        "teamName": "West Indies",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "9874",
+        "name": "Amanpal Gillar",
+        "teamName": "Canada",
+        "faceImageId": 155675,
+        "dob": "1994-06-23"
+      },
+      {
+        "id": "10167",
+        "name": "Phillip Gillespie",
+        "teamName": "Australia",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "10731",
+        "name": "Tony Gillies",
+        "teamName": "New Zealand",
+        "faceImageId": 182026,
+        "dob": "1970-04-25"
+      },
+      {
+        "id": "10734",
+        "name": "Matt McGillivray",
+        "teamName": "South Africa",
+        "faceImageId": 182026,
+        "dob": "1990-08-28"
+      },
+      {
+        "id": "11120",
+        "name": "Aaron Gillespie",
+        "teamName": "Ireland",
+        "faceImageId": 182026,
+        "dob": "1997-03-13"
+      },
+      {
+        "id": "11240",
+        "name": "Akash Gill",
+        "teamName": "Canada",
+        "faceImageId": 157088,
+        "dob": "1999-10-18"
+      },
+      {
+        "id": "11808",
+        "name": "Shubman Gill",
+        "teamName": "India",
+        "faceImageId": 616515,
+        "dob": "1999-09-08"
+      },
+      {
+        "id": "11828",
+        "name": "Shubek Gill",
+        "teamName": "India",
+        "faceImageId": 182026,
+        "dob": "1991-12-16"
+      },
+      {
+        "id": "12299",
+        "name": "Katie McGill",
+        "teamName": "Scotland",
+        "faceImageId": 182026,
+        "dob": "1992-01-13"
+      },
+      {
+        "id": "12407",
+        "name": "Mandeep Singh Gill",
+        "teamName": "India",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "15773",
+        "name": "Tushar Gill",
+        "teamName": "India",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "26603",
+        "name": "Shiv Karan Gill",
+        "teamName": "Luxembourg",
+        "faceImageId": 182026,
+        "dob": "1985-01-06"
+      },
+      {
+        "id": "30978",
+        "name": "Gillian McConway",
+        "teamName": "England",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "30985",
+        "name": "Gill Smith",
+        "teamName": "England",
+        "faceImageId": 182026,
+        "dob": "1965-11-22"
+      },
+      {
+        "id": "31433",
+        "name": "Gloria Gill",
+        "teamName": "West Indies",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "37103",
+        "name": "Aisling Gill",
+        "teamName": "Ireland",
+        "faceImageId": 182026,
+        "dob": "1994-08-03"
+      },
+      {
+        "id": "41806",
+        "name": "Mukhwinder Gill",
+        "teamName": "Canada",
+        "faceImageId": 182026,
+        "dob": "1988-02-04"
+      },
+      {
+        "id": "54941",
+        "name": "Gillian Chilia",
+        "teamName": "Vanuatu",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "1424561",
+        "name": "Shahid Gill",
+        "teamName": "South Korea",
+        "faceImageId": 182026,
+        "dob": "1966-06-06"
+      },
+      {
+        "id": "1425695",
+        "name": "Gillian McCall",
+        "teamName": "Ireland",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "1425785",
+        "name": "Sumer Shergill",
+        "teamName": "Austria",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "1428588",
+        "name": "Mansab Gill",
+        "teamName": "Canada",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "1431361",
+        "name": "Sachin Gill",
+        "teamName": "Kenya",
+        "faceImageId": 182026,
+        "dob": "1996-12-04"
+      },
+      {
+        "id": "1431465",
+        "name": "Altaf Gill",
+        "teamName": "South Korea",
+        "faceImageId": 182026,
+        "dob": "1977-09-02"
+      },
+      {
+        "id": "1432657",
+        "name": "Hasrat Gill",
+        "teamName": "Australia",
+        "faceImageId": 182026,
+        "dob": "2005-11-09"
+      },
+      {
+        "id": "1453001",
+        "name": "Gillon Tyson",
+        "teamName": "West Indies",
+        "faceImageId": 182026,
+        "dob": "1997-02-09"
+      },
+      {
+        "id": "1456644",
+        "name": "Syed Ali Gillani",
+        "teamName": "Sweden",
+        "faceImageId": 182026,
+        "dob": "1992-01-11"
+      },
+      {
+        "id": "1461869",
+        "name": "Ravinder Gill",
+        "teamName": "Romania",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "1463839",
+        "name": "Lauren McGill",
+        "teamName": "Australia",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "1468291",
+        "name": "Amrinder Gill",
+        "teamName": "United States of America",
+        "faceImageId": 824214,
+        "dob": "2008-09-19"
+      },
+      {
+        "id": "1469381",
+        "name": "Bryony Gillgrass",
+        "teamName": "England",
+        "faceImageId": 182026,
+        "dob": "2007-08-03"
+      },
+      {
+        "id": "1477133",
+        "name": "Oliver Gill",
+        "teamName": "England",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "1479101",
+        "name": "Umesh Gill",
+        "teamName": "India",
+        "faceImageId": 182026,
+        "dob": "N/A"
+      },
+      {
+        "id": "1481470",
+        "name": "Jazmine Gill",
+        "teamName": "India",
+        "faceImageId": 182026,
+        "dob": "2009-06-01"
+      }
+    ],
+    "category": "Gill"
+  },
+  "recordedAt": "2026-12-02T09:24:25.607Z"
+}

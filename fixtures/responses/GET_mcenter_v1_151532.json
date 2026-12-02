@@ -1,0 +1,141 @@
+{
+  "request": "GET /mcenter/v1/151532",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "matchid": 151532,
+    "seriesid": 11902,
+    "seriesname": "West Indies tour of India, 2026",
+    "matchdesc": "1st ODI",
+    "matchformat": "ODI",
+    "startdate": 1790497800000,
+    "enddate": 1790524892371,
+    "state": "Complete",
+    "status": "India opt to bowl",
+    "team1": {
+      "teamid": 2,
+      "teamname": "India",
+      "teamsname": "IND",
+      "isfullmember": false,
+      "isassociated": false,
+      "isleagueteam": false,
+      "iswomenteam": false,
+      "isheader": false,
+      "isactive": false,
+      "teampriority": "",
+      "isvideopresent": false,
+      "imageid": 0,
+      "countryname": "",
+      "belongsto": "",
+      "teamcolor": "",
+      "isdefaultimage": false
+    },
+    "team2": {
+      "teamid": 10,
+      "teamname": "West Indies",
+      "teamsname": "WI",
+      "isfullmember": false,
+      "isassociated": false,
+      "isleagueteam": false,
+      "iswomenteam": false,
+      "isheader": false,
+      "isactive": false,
+      "teampriority": "",
+      "isvideopresent": false,
+      "imageid": 0,
+      "countryname": "",
+      "belongsto": "",
+      "teamcolor": "",
+      "isdefaultimage": false
+    },
+    "umpire1": {
+      "id": 8905,
+      "name": "Jayaraman Madanagopal",
+      "country": "IND"
+    },
+    "umpire2": {
+      "id": 8170,
+      "name": "Sam Nogajski",
+      "country": "AUS"
+    },
+    "umpire3": {
+      "id": 6865,
+      "name": "Sharfuddoula Saikat",
+      "country": "BAN"
+    },
+    "referee": {
+      "id": 9225,
+      "name": "Prakash Bhatt",
+      "country": "IND"
+    },
+    "venueinfo": {
+      "id": 506,
+      "ground": "Greenfield International Stadium",
+      "city": "Thiruvananthapuram",
+      "country": "India",
+      "timezone": "+05:30",
+      "established": 0,
+      "capacity": "50000",
+      "knownas": "",
+      "ends": "",
+      "hometeam": "",
+      "floodlights": false,
+      "curator": "",
+      "profile": "",
+      "imageurl": "",
+      "groundlength": 0,
+      "groundwidth": 0,
+      "othersports": "",
+      "imageid": 0,
+      "latitude": "",
+      "longitude": "",
+      "isdefaultimage": false
+    },
+    "currbatteamid": 0,
+    "ismatchnotcovered": false,
+    "appindex": {
+      "seotitle": "Cricket match facts IND vs WI 1st ODI,West Indies tour of India, 2026 | Cricbuzz.com",
+      "weburl": "http://www.cricbuzz.com/cricket-match-facts/151532/ind-vs-wi-1st-odi-west-indies-tour-of-india-2026"
+    },
+    "istournament": false,
+    "tossstatus": "India opt to bowl",
+    "seriesstartdt": 1790380800000,
+    "seriesenddt": 1792281600000,
+    "istimeannounced": false,
+    "statetitle": "",
+    "replacematchid": 0,
+    "livestreamenabled": false,
+    "isfantasyenabled": false,
+    "broadcastinfo": [
+      {
+        "country": "IN",
+        "broadcaster": [
+          {
+            "broadcasttype": "Streaming",
+            "value": "JioHotstar"
+          },
+          {
+            "broadcasttype": "TV",
+            "value": "Star Sports Network"
+          }
+        ]
+      }
+    ],
+    "daynight": true,
+    "matchtype": "International",
+    "seriestype": "",
+    "shortstatus": "IND won",
+    "boundarytrackervalues": {
+      "boundarytrackervalue": []
+    },
+    "matchimageid": 1082424,
+    "islivestreamenabled": false,
+    "isfantasyhandbookenabled": false,
+    "isforecastenabled": true,
+    "ispollenabled": false,
+    "isdefaultimage": false,
+    "hidescorestatus": "Match completed",
+    "isnonprioritymatch": false
+  },
+  "recordedAt": "2026-12-02T09:24:16.499Z"
+}

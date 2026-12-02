@@ -1,0 +1,38 @@
+name: Cricbuzz API Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'live = real API (uses quota), replay = saved responses'
+        type: choice
+        options: [replay, live]
+        default: replay
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Pushes and PRs run in replay mode (no quota). Run "live" by hand from the Actions tab.
+      MODE: ${{ github.event.inputs.mode || 'replay' }}
+      CRICBUZZ_API_KEY: ${{ secrets.CRICBUZZ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx playwright test
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: reports/html
+          retention-days: 14

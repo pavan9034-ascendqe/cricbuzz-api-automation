@@ -1,0 +1,182 @@
+{
+  "request": "GET /stats/v1/rankings/batsmen?formatType=odi",
+  "status": 200,
+  "contentType": "application/json",
+  "body": {
+    "rank": [
+      {
+        "id": "11808",
+        "rank": "1",
+        "name": "Shubman Gill",
+        "country": "India",
+        "rating": "806",
+        "points": "806",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "616515",
+        "countryId": "2"
+      },
+      {
+        "id": "10713",
+        "rank": "2",
+        "name": "Daryl Mitchell",
+        "country": "New Zealand",
+        "rating": "778",
+        "points": "778",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "845511",
+        "countryId": "13"
+      },
+      {
+        "id": "1413",
+        "rank": "3",
+        "name": "Virat Kohli",
+        "country": "India",
+        "rating": "757",
+        "points": "757",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "616517",
+        "countryId": "2"
+      },
+      {
+        "id": "8502",
+        "rank": "4",
+        "name": "Ben Duckett",
+        "country": "England",
+        "rating": "754",
+        "points": "754",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "848549",
+        "countryId": "9"
+      },
+      {
+        "id": "12173",
+        "rank": "5",
+        "name": "Ibrahim Zadran",
+        "country": "Afghanistan",
+        "rating": "752",
+        "points": "752",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "845418",
+        "countryId": "96"
+      },
+      {
+        "id": "576",
+        "rank": "6",
+        "name": "Rohit Sharma",
+        "country": "India",
+        "rating": "732",
+        "points": "732",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "616514",
+        "countryId": "2"
+      },
+      {
+        "id": "10384",
+        "rank": "7",
+        "name": "Shai Hope",
+        "country": "West Indies",
+        "rating": "710",
+        "points": "710",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "845520",
+        "countryId": "10"
+      },
+      {
+        "id": "8359",
+        "rank": "8",
+        "name": "Babar Azam",
+        "country": "Pakistan",
+        "rating": "661",
+        "points": "661",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "846059",
+        "countryId": "3"
+      },
+      {
+        "id": "9494",
+        "rank": "9",
+        "name": "Kusal Mendis",
+        "country": "Sri Lanka",
+        "rating": "649",
+        "points": "649",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "847148",
+        "countryId": "5"
+      },
+      {
+        "id": "8019",
+        "rank": "10",
+        "name": "Joe Root",
+        "country": "England",
+        "rating": "645",
+        "points": "645",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "717792",
+        "countryId": "9"
+      },
+      {
+        "id": "8733",
+        "rank": "11",
+        "name": "KL Rahul",
+        "country": "India",
+        "rating": "644",
+        "points": "644",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "616523",
+        "countryId": "2"
+      },
+      {
+        "id": "12201",
+        "rank": "12",
+        "name": "Harry Brook",
+        "country": "England",
+        "rating": "634",
+        "points": "634",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "848570",
+        "countryId": "9"
+      },
+      {
+        "id": "10101",
+        "rank": "14",
+        "name": "Salman Agha",
+        "country": "Pakistan",
+        "rating": "622",
+        "points": "622",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "846055",
+        "countryId": "3"
+      },
+      {
+        "id": "13213",
+        "rank": "15",
+        "name": "Rahmanullah Gurbaz",
+        "country": "Afghanistan",
+        "rating": "618",
+        "points": "618",
+        "lastUpdatedOn": "2026-12-02",
+        "trend": "Flat",
+        "faceImageId": "616556",
+        "countryId": "96"
+      }
+    ],
+    "appIndex": {
+      "seoTitle": "ICC Cricket Rankings - Top 100 Batter | Cricbuzz.com",
+      "webURL": "www.cricbuzz.com/cricket-stats/icc-rankings"
+    }
+  },
+  "recordedAt": "2026-12-02T09:24:23.340Z"
+}
