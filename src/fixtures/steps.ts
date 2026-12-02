@@ -10,10 +10,15 @@ export const PICK_MATCH_STEP = `Pick the match: ${env.team.name}'s latest comple
  * is picked from the live results each run. With none available the test is skipped (a data gap,
  * not a defect), and the reason is shown in the report.
  */
-export async function pickMatchStep(matches: MatchService): Promise<PickedMatch> {
-  return test.step(PICK_MATCH_STEP, async () => {
-    const match = await matches.pickMatch();
-    test.skip(!match, `No completed ${env.team.name} ODI or T20I with a clear result in GET /teams/v1/${env.team.id}/results`);
+export async function pickMatchStep(matches: MatchService, latestOnly = false): Promise<PickedMatch> {
+  const teamName = latestOnly ? 'India' : env.team.name;
+  const teamId = latestOnly ? 2 : env.team.id;
+  const stepTitle = latestOnly
+    ? `Pick the match: India's latest completed ODI or T20I with a clear result (GET /teams/v1/2/results)`
+    : PICK_MATCH_STEP;
+  return test.step(stepTitle, async () => {
+    const match = await matches.pickMatch(latestOnly);
+    test.skip(!match, `No completed ${teamName} ODI or T20I with a clear result in GET /teams/v1/${teamId}/results`);
     test.info().annotations.push({ type: 'Match under test', description: `${match!.matchId}: ${match!.label}` });
     return match!;
   });

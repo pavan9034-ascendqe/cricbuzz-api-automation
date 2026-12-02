@@ -66,6 +66,7 @@ export interface Innings {
   bowler: Bowler[];
   extras: Extras;
   fow: { fow: { batsmanid: number; batsmanname: string; overnbr: number; runs: number }[] };
+  partnership: { partnership: { bat1id: number; bat1runs: number; bat2id: number; bat2runs: number; totalruns: number }[] };
 }
 export interface Scorecard {
   scorecard: Innings[];

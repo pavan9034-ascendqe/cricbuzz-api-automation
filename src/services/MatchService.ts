@@ -52,10 +52,10 @@ export class MatchService {
 
   /**
    * The match under test: the team's latest usable match (see isUsableMatch) from
-   * GET /teams/v1/{teamId}/results, or MATCH_ID when it is set. undefined when there is none.
+   * GET /teams/v1/{teamId}/results. By default, MATCH_ID can override it; latestOnly disables that override.
    */
-  async pickMatch(): Promise<PickedMatch | undefined> {
-    if (env.matchIdOverride) {
+  async pickMatch(latestOnly = false): Promise<PickedMatch | undefined> {
+    if (!latestOnly && env.matchIdOverride) {
       const info = await this.getInfo(env.matchIdOverride);
       return {
         matchId: info.matchid,
@@ -63,7 +63,7 @@ export class MatchService {
         label: `${info.team1.teamname} vs ${info.team2.teamname}, ${info.matchdesc} (MATCH_ID override)`,
       };
     }
-    const teamId = Number(env.team.id);
+    const teamId = latestOnly ? 2 : Number(env.team.id);
     const m = this.resultsIn(await this.getTeamResults(teamId)).find((x) => this.isUsableMatch(x, teamId));
     if (!m) return undefined;
     const i = m.matchInfo;
@@ -107,6 +107,40 @@ export class MatchService {
     expect(batterRuns + inn.extras.total, `${label}: batter runs ${batterRuns} + extras ${inn.extras.total}`).toBe(inn.score);
     const e = inn.extras;
     expect(e.legbyes + e.byes + e.wides + e.noballs + e.penalty, `${label}: extras parts`).toBe(e.total);
+  }
+
+  /** Rebuild one innings from its partnerships and reconcile each fall of wicket and batter's runs. */
+  expectPartnershipsRebuild(inn: Innings): void {
+    const label = `Innings ${inn.inningsid} (${inn.batteamname})`;
+    const partnerships = inn.partnership.partnership;
+    const fow = inn.fow.fow;
+    const expectedPartnerships = inn.wickets === 10 ? 10 : inn.wickets + 1;
+    expect(partnerships.length, `${label}: partnerships vs wickets`).toBe(expectedPartnerships);
+    expect(partnerships.reduce((sum, partnership) => sum + partnership.totalruns, 0), `${label}: partnership runs vs innings score`).toBe(inn.score);
+
+    let cumulativeRuns = 0;
+    partnerships.forEach((partnership, index) => {
+      expect(partnership.bat1runs + partnership.bat2runs, `${label}: partnership ${index + 1} batter runs <= total`).toBeLessThanOrEqual(partnership.totalruns);
+      cumulativeRuns += partnership.totalruns;
+      if (index < fow.length) {
+        expect(cumulativeRuns, `${label}: cumulative total at wicket ${index + 1}`).toBe(fow[index].runs);
+        expect([partnership.bat1id, partnership.bat2id], `${label}: wicket ${index + 1} batter participated in partnership`).toContain(fow[index].batsmanid);
+      }
+    });
+
+    const reconstructedRuns = new Map<number, number>();
+    for (const partnership of partnerships) {
+      reconstructedRuns.set(partnership.bat1id, (reconstructedRuns.get(partnership.bat1id) ?? 0) + partnership.bat1runs);
+      reconstructedRuns.set(partnership.bat2id, (reconstructedRuns.get(partnership.bat2id) ?? 0) + partnership.bat2runs);
+    }
+    inn.batsman.forEach((batter) =>
+      expect(reconstructedRuns.get(batter.id) ?? 0, `${label}: ${batter.name} partnership runs vs scorecard`).toBe(batter.runs),
+    );
+
+    for (let index = 1; index < fow.length; index++) {
+      expect(fow[index].runs, `${label}: fall-of-wicket runs do not decrease`).toBeGreaterThanOrEqual(fow[index - 1].runs);
+      expect(fow[index].overnbr, `${label}: fall-of-wicket over does not decrease`).toBeGreaterThanOrEqual(fow[index - 1].overnbr);
+    }
   }
 
   /** Dismissed batters = wickets = fall-of-wicket entries; bowler wickets = wickets minus run-outs. */

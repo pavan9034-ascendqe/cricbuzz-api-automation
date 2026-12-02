@@ -56,11 +56,12 @@ export const scorecardSchema = {
       minItems: 1,
       items: {
         type: 'object',
-        required: ['inningsid', 'batsman', 'bowler', 'extras', 'score', 'wickets', 'overs', 'batteamname', 'fow'],
+        required: ['inningsid', 'batsman', 'bowler', 'extras', 'score', 'wickets', 'overs', 'batteamname', 'fow', 'partnership'],
         properties: {
           inningsid: INT, batteamname: STR, batteamsname: STR, score: INT, wickets: INT, overs: NUM,
           batsman: { type: 'array', items: batter }, bowler: { type: 'array', items: bowler }, extras,
-          fow: { type: 'object', required: ['fow'], properties: { fow: { type: 'array', items: { type: 'object', required: ['batsmanid', 'runs'], properties: { batsmanid: INT, batsmanname: STR, overnbr: NUM, runs: INT } } } } },
+          fow: { type: 'object', required: ['fow'], properties: { fow: { type: 'array', items: { type: 'object', required: ['batsmanid', 'runs', 'overnbr'], properties: { batsmanid: INT, batsmanname: STR, overnbr: NUM, runs: INT } } } } },
+          partnership: { type: 'object', required: ['partnership'], properties: { partnership: { type: 'array', items: { type: 'object', required: ['bat1id', 'bat1runs', 'bat2id', 'bat2runs', 'totalruns'], properties: { bat1id: INT, bat1runs: INT, bat2id: INT, bat2runs: INT, totalruns: INT } } } } },
         },
       },
     },
