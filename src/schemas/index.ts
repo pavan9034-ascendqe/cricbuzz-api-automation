@@ -68,10 +68,19 @@ export const scorecardSchema = {
 } as const;
 
 const infoTeam = { type: 'object', required: ['teamid', 'teamname', 'teamsname'], properties: { teamid: INT, teamname: STR, teamsname: STR } } as const;
+const matchOfficial = { type: 'object', required: ['id', 'name', 'country'], properties: { id: INT, name: STR, country: STR } } as const;
+const matchVenue = { type: 'object', required: ['ground', 'city', 'country', 'timezone'], properties: { ground: STR, city: STR, country: STR, timezone: STR } } as const;
 export const matchInfoSchema = {
   type: 'object',
-  required: ['matchid', 'matchdesc', 'matchformat', 'state', 'status', 'shortstatus', 'tossstatus', 'team1', 'team2'],
-  properties: { matchid: INT, matchdesc: STR, matchformat: STR, state: STR, status: STR, shortstatus: STR, tossstatus: STR, team1: infoTeam, team2: infoTeam },
+  required: ['matchid', 'matchdesc', 'matchformat', 'matchtype', 'seriesname', 'state', 'seriesstartdt', 'startdate', 'enddate', 'seriesenddt', 'status', 'shortstatus', 'tossstatus', 'team1', 'team2', 'umpire1', 'umpire2', 'umpire3', 'referee', 'venueinfo', 'appindex'],
+  properties: {
+    matchid: INT, matchdesc: STR, matchformat: STR, matchtype: STR, seriesname: STR, state: STR,
+    seriesstartdt: { type: 'integer' }, startdate: { type: 'integer' }, enddate: { type: 'integer' }, seriesenddt: { type: 'integer' },
+    status: STR, shortstatus: STR, tossstatus: STR, team1: infoTeam, team2: infoTeam,
+    umpire1: matchOfficial, umpire2: matchOfficial, umpire3: matchOfficial, referee: matchOfficial,
+    venueinfo: matchVenue,
+    appindex: { type: 'object', required: ['weburl', 'seotitle'], properties: { weburl: STR, seotitle: STR } },
+  },
 } as const;
 
 const listTeam = { type: 'object', required: ['teamId', 'teamName', 'teamSName'], properties: { teamId: INT, teamName: STR, teamSName: STR } } as const;

@@ -79,17 +79,41 @@ export interface MatchTeam {
   teamname: string;
   teamsname: string;
 }
+export interface MatchOfficial {
+  id: number;
+  name: string;
+  country: string;
+}
+export interface MatchVenue {
+  ground: string;
+  city: string;
+  country: string;
+  timezone: string;
+}
 export interface MatchInfo {
   matchid: number;
   matchdesc: string;
   matchformat: string;
+  matchtype: string;
+  seriesname: string;
   state: string;
+  /** Unix timestamps in milliseconds. */
+  seriesstartdt: number;
+  startdate: number;
+  enddate: number;
+  seriesenddt: number;
   /** QUIRK: can hold the toss text for a completed match. */
   status: string;
   shortstatus: string;
   tossstatus: string;
   team1: MatchTeam;
   team2: MatchTeam;
+  umpire1: MatchOfficial;
+  umpire2: MatchOfficial;
+  umpire3: MatchOfficial;
+  referee: MatchOfficial;
+  venueinfo: MatchVenue;
+  appindex: { weburl: string; seotitle: string };
 }
 
 /** /matches/v1/{type}: camelCase keys. */
