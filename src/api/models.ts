@@ -117,9 +117,21 @@ export interface MatchInfo {
 }
 
 /** /matches/v1/{type}: camelCase keys. */
+export interface MatchListInnings {
+  runs: number;
+  overs: number;
+  wickets: number;
+  inningsId?: number;
+  isDeclared?: boolean;
+}
+export interface MatchListTeamScore {
+  inngs1?: MatchListInnings;
+  inngs2?: MatchListInnings;
+}
 export interface ListMatch {
   matchInfo: {
     matchId: number;
+    seriesId: number;
     seriesName?: string;
     matchDesc: string;
     matchFormat: string;
@@ -127,11 +139,18 @@ export interface ListMatch {
     status: string;
     /** Unix time in ms, as a string. */
     startDate: string;
+    /** Unix time in ms, as a string. */
+    endDate: string;
     team1: { teamId: number; teamName: string; teamSName: string };
     team2: { teamId: number; teamName: string; teamSName: string };
   };
+  matchScore?: {
+    team1Score?: MatchListTeamScore;
+    team2Score?: MatchListTeamScore;
+  };
 }
 export interface MatchList {
+  filters: { matchType: string[] };
   typeMatches: { matchType: string; seriesMatches: ({ seriesAdWrapper: { seriesId: number; seriesName: string; matches: ListMatch[] } } | { ad: unknown })[] }[];
 }
 

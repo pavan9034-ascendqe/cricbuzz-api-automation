@@ -84,10 +84,20 @@ export const matchInfoSchema = {
 } as const;
 
 const listTeam = { type: 'object', required: ['teamId', 'teamName', 'teamSName'], properties: { teamId: INT, teamName: STR, teamSName: STR } } as const;
+const listInnings = {
+  type: 'object',
+  required: ['runs', 'overs', 'wickets'],
+  properties: { runs: INT, overs: NUM, wickets: INT, inningsId: INT, isDeclared: BOOL },
+} as const;
+const listTeamScore = {
+  type: 'object',
+  properties: { inngs1: listInnings, inngs2: listInnings },
+} as const;
 export const matchListSchema = {
   type: 'object',
-  required: ['typeMatches'],
+  required: ['filters', 'typeMatches'],
   properties: {
+    filters: { type: 'object', required: ['matchType'], properties: { matchType: { type: 'array', items: STR } } },
     typeMatches: {
       type: 'array',
       items: {
@@ -106,7 +116,29 @@ export const matchListSchema = {
                   required: ['seriesId', 'seriesName', 'matches'],
                   properties: {
                     seriesId: INT, seriesName: STR,
-                    matches: { type: 'array', items: { type: 'object', required: ['matchInfo'], properties: { matchInfo: { type: 'object', required: ['matchId', 'matchDesc', 'matchFormat', 'state', 'status', 'team1', 'team2'], properties: { matchId: INT, matchDesc: STR, matchFormat: STR, state: STR, status: STR, team1: listTeam, team2: listTeam } } } } },
+                    matches: {
+                      type: 'array',
+                      items: {
+                        type: 'object',
+                        required: ['matchInfo'],
+                        properties: {
+                          matchInfo: {
+                            type: 'object',
+                            required: ['matchId', 'seriesId', 'matchDesc', 'matchFormat', 'state', 'status', 'startDate', 'endDate', 'team1', 'team2'],
+                            properties: {
+                              matchId: INT, seriesId: INT, matchDesc: STR,
+                              matchFormat: STR,
+                              state: STR, status: STR, startDate: NUMSTR, endDate: NUMSTR,
+                              team1: listTeam, team2: listTeam,
+                            },
+                          },
+                          matchScore: {
+                            type: 'object',
+                            properties: { team1Score: listTeamScore, team2Score: listTeamScore },
+                          },
+                        },
+                      },
+                    },
                   },
                 },
                 ad: { type: 'object' },
