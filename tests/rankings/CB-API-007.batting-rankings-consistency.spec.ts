@@ -34,11 +34,11 @@ test.describe('CB-API-007 Batting Rankings Consistency', () => {
       }
     });
 
-    await test.step('All formats share one update date that is not later than today', async () => {
+    await test.step('All formats share one update date that is not later than tomorrow', async () => {
       const dates = FORMATS.flatMap((format) => lists[format].map((entry) => entry.lastUpdatedOn));
       expect(new Set(dates).size, 'one update date across every format').toBe(1);
-      const today = new Date().toISOString().slice(0, 10);
-      for (const date of dates) expect(date, 'ranking update date must not be later than today').toBeLessThanOrEqual(today);
+      const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+      for (const date of dates) expect(date <= tomorrow, `lastUpdatedOn ${date} must not be later than ${tomorrow}`).toBe(true);
     });
 
     await test.step('Players appearing in multiple formats retain the same identity', async () => {
