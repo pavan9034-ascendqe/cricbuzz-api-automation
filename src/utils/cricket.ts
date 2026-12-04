@@ -8,6 +8,24 @@ export function oversToBalls(overs: string | number): number {
   return Number(whole) * 6 + balls;
 }
 
+/** Recent-match list notation also emits .6; count that as six balls for the data-quality cap. */
+export function recentListOversToBalls(overs: string | number): number {
+  const [whole, part = '0'] = String(overs).split('.');
+  const completeOvers = Number(whole);
+  const balls = Number(part);
+  if (!Number.isInteger(completeOvers) || completeOvers < 0 || !/^\d$/.test(part) || balls > 6) {
+    throw new Error(`Invalid recent-list overs value "${overs}"`);
+  }
+  return completeOvers * 6 + balls;
+}
+
+/** True only for a numeric Unix timestamp in milliseconds representable as a JavaScript date. */
+export function isValidUnixMilliseconds(value: string): boolean {
+  if (!/^\d+$/.test(value)) return false;
+  const timestamp = Number(value);
+  return Number.isSafeInteger(timestamp) && !Number.isNaN(new Date(timestamp).getTime());
+}
+
 /** A batter was dismissed when outdec is neither "" (did not bat) nor "not out". */
 export const isDismissed = (outdec: string) => outdec !== '' && outdec.toLowerCase() !== 'not out';
 
